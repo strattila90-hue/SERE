@@ -5,7 +5,15 @@
   const $ = (s, el = document) => el.querySelector(s);
   const main = $('#main');
   const LS = {
-    get(k, d) { try { const v = localStorage.getItem('sp:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    get(k, d) {
+      try {
+        const v = localStorage.getItem('sp:' + k); if (v == null) return d;
+        const p = JSON.parse(v);
+        // sérült vagy más verzióból maradt érték: ha a típusa nem egyezik az alapértékével, az alapérték számít
+        if (d != null && (p === null || typeof p !== typeof d || Array.isArray(p) !== Array.isArray(d))) return d;
+        return p;
+      } catch (e) { return d; }
+    },
     set(k, v) { try { localStorage.setItem('sp:' + k, JSON.stringify(v)); } catch (e) { /* tárhely nem elérhető */ } }
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
