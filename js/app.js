@@ -918,7 +918,7 @@
       set(96, 'Telepítés…');
       if (swReg) { await swReg.update().catch(() => { }); const w = swReg.waiting || swReg.installing; if (w) { const go = () => { set(100, 'Kész – újraindítás…'); w.postMessage('skip'); }; if (w.state === 'installed') go(); else w.addEventListener('statechange', () => w.state === 'installed' && go()); setTimeout(() => location.reload(), 6000); return; } }
       set(100, 'Kész – újraindítás…');
-      const ks = await caches.keys(); await Promise.all(ks.filter(k => k !== ver).map(k => caches.delete(k)));
+      const ks = await caches.keys(); await Promise.all(ks.filter(k => k !== ver && k.startsWith('sere-pixel-')).map(k => caches.delete(k)));
       setTimeout(() => location.reload(), 400);
     } catch (e) { m.close(); toast('Frissítés nem sikerült – a mentett verzió fut'); }
   }
